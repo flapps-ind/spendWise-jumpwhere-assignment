@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>spendWise</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav>
+        <h2 style="margin-left: 20px;">spendWise</h2>
+    </nav>
+    <header id="total-exp">
+        <p id="total-exp-counter">$500</p>
+    </header>
+    <section id="input-sec">
+        <form id="exp-form">
+            <input
+                type="text"
+                id="exp-title"
+                placeholder="Enter an expense"
+                required
+            >
+            <input 
+                type="number"
+                id="exp-amt"
+                placeholder="Enter the amount"
+                min="1"
+                required
+            >
+            <select name="category" id="exp-category" required>
+                <option value="" disabled selected">Select Category</option>
+                <option value="food">Food</option>
+                <option value="entertainment">Entertainment</option>
+                <option value="bill">Bill</option>
+            </select>
+            <input 
+                type="text" 
+                id="exp-desc"
+                placeholder="Add description"
+                maxlength="50"
+            >
+            <button type="submit">Add expense</button>
+        </form>
+    </section>
+    <section id="list-sec">
+        <ul id="exp-list"></ul>
+    </section>
+    <script src="script.js"></script>
+</body>
+</html>
