@@ -1,4 +1,3 @@
-const mongoose = require('mongoose')
 const Listing = require('../schemas/listingSchema')
 
 const createListing = async (title, amount, category, description)=>{
