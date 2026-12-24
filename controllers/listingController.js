@@ -18,7 +18,7 @@ const createListing = async (req, res, next)=>{
 const getAllListings = async (req, res, next)=>{
     try{
         const listings = await listingModel.getAllListings()
-        if(!listings) return res.status(200).json({ message: "no listings present" })
+        if(!listings || listings.length === 0) return res.status(200).json({ message: "no listings present" })
         res.status(200).json({ listings })
     } catch(err){
         next(err)

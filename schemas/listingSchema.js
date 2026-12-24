@@ -10,18 +10,18 @@ const listingSchema = new mongoose.Schema({
         required: true,
         validate(value){
             if(value<0){
-                throw new Error("Amount cannot be negative")
+                throw new Error("cannot be negative")
             }
         }
     },
     category: {
         type: String,
-        enum: ['food', 'entertainment', 'bills'],
+        enum: ['food', 'entertainment', 'bill'],
         required: true
     },
     description: {
         type: String,
-        maxlength: [50, 'Description cannot exceed 50 characters.']
+        maxlength: [50, 'cannot exceed 50 characters.']
     },
     createdAt: {
         type: Date,
