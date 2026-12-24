@@ -4,6 +4,7 @@ const mongoose = require('mongoose')
 const cors = require('cors')
 const connectDb = require('./config/dbConnection')
 const router = require('./routes/listingRouter')
+const errorHandler = require('./middleware/errorHandler')
 
 
 const app = express()
@@ -18,6 +19,8 @@ app.use((req, res) => {
         message: "Route not found"
     })
 })
+
+app.use(errorHandler)
 
 const startServer = async ()=>{
     try{
