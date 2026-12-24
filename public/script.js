@@ -35,7 +35,17 @@ async function loadExpenses(){
 
             const actions = document.createElement('div')
             actions.append(deleteButton)
-            li.append(title, actions)
+            const info = document.createElement('div')
+            info.classList.add('exp-info')
+            info.append(title)
+
+            if (expense.description && expense.description !== "not given") {
+                const desc = document.createElement('small')
+                desc.textContent = expense.description
+                info.append(desc)
+            }
+
+            li.append(info, actions)
             expList.appendChild(li)
         })
     } catch(err){
