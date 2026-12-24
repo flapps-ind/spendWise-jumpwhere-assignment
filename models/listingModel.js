@@ -1,18 +1,25 @@
 const mongoose = require('mongoose')
-const listing = require('../schemas/listingSchema')
+const Listing = require('../schemas/listingSchema')
 
-const createListing = (title, amount, category, description)=>{
-
+const createListing = async (title, amount, category, description)=>{
+    return await Listing.create({
+        title,
+        amount, 
+        category,
+        description
+    })
 }
 
-const deleteListing = (id)=>{
-
+const deleteListing = async (id)=>{
+    return await Listing.findByIdAndDelete(id)
 }
 
-const getListingById = (id)=>{
-
+const getAllListings = async ()=>{
+    return await Listing.find()
 }
 
-const getAllListings = ()=>{
-    
+module.exports = {
+    createListing,
+    deleteListing,
+    getAllListings
 }
