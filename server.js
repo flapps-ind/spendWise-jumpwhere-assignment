@@ -3,6 +3,7 @@ const express = require('express')
 const mongoose = require('mongoose')
 const cors = require('cors')
 const connectDb = require('./config/dbConnection')
+const router = require('./routes/listingRouter')
 
 
 const app = express()
@@ -10,6 +11,13 @@ const PORT = process.env.PORT || 3000
 
 app.use(cors())
 app.use(express.json())
+app.use('/api/listings', router)
+
+app.use((req, res) => {
+    res.status(404).json({
+        message: "Route not found"
+    })
+})
 
 const startServer = async ()=>{
     try{
